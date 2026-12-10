@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Optik Okuyucu</title>
+<meta name="theme-color" content="#0e8c96">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEuElEQVR4nO3dS5IaRxQFUOTQ2F6nx96GNbXX6R14QIRxqEWryJufl8k5Q4WAS8alaKCy3pdf//zrBq1+WR2AvSkQEQUiokBEFIiIAhFRICIKRESBiCgQEQUiokBEFIiIAhFRICIKRESBiCgQEQUiokBEFIiIAhFRICIKRESBiCgQEQUiokBEFIjI19UBbrfb7Z8/fv/hv//27e/JSe7kue7Lwsu7PFuXj+aslDwN1hTo+tL837hlkqfZgr+B2lYnueGgu32TPJ+begTq9Qx7vdTkyc0r0Cer8+wJN9ykS54GQ/MsWZ+LJhUo+Rwx4jPIiKP9iDyr1ue6ZR/jrz+9+/9c8ga/0C7rM+OP6I/PreHF8fEm1f7Y7Jhn7fq8ZHiBuqzOsxs2rNHQZe2SZ+36vGr2x/jwjbnCd69Dbbc+Yws04RXw0kPI093UI1CX18fBB6Ed18ev8UQGFui7g2fHV8Z3d3XxKD3tg25bnuXr08YRiIgCEVEgIgpERIGIKBARBSIysEDjvo1o+wZl2le0bXmWr08bRyAiUwvU5UV28JllO67P2AJNeNd46SHk6W72W1j4+jj48HO33foML9DQU1G7nPrZUbVTdScc4WYcgQaditrx1M8uqp2qe/iujPsTTratnG2X9bGxsA8bC2eotnVXntyCq3MkyzRiaeRJLPgm+uA/fruoludzLjD1IE+DlQX6T7VLuMlzXYkCsS+/xhNRICIKRESBiCgQEQUiokBEFIiIAhFRICIKRMS8sB+Q5zqnczzI08C8sNtNnoB5YfJEnFTfwal5riixrafBedtoquW5aPG8sMRJ87mq5bmuxMf4CqrN56qW55k188LW3m21+VzV8rxkwbywtXdebT5XtTyvevefMqrN56qW56fMC+ts6zwN3voIVG0+V7U8V7x1gcjNmxe2/IGqzeeqlqeNIxARBSKiQEQUiIgCEVEgIgpEZN68sOUPVG0+V7U8bRyBiLx1garN56qW5wrzwjrbOk+Dtz4C3erN56qW56cWzAtbe+cHn4r6RvPC1t7tkaeivt28sGqqzeeqlucZGwtfuHMbCz+ytbmDU/NcYV6YPBHzwuSJuMDUgzwNSox7qnYJN3muK1Eg9vXuP2UQUiAiCkREgYgoEBEFIqJARBSIiAIRUSAiCkSkxCmt1X4slOc6p3M8yNPAvLDbTZ6AeWHyRJxU38Gpea4osa3HNprP77zBadt6qs3D2iVP4vCdqdXmYVXLs4s188IOuAjB0DxdHDsv7JiLEAzK09GB88KqzcOqlmc75oV1tnWeBlOPQNXmYVXLsyO/xhOZNy9s+Tys4nnGMS+MuhSIiAIRUSAiCkREgYgoEJF588KWz8Mqnmcc88Koa2qBqs3DqpZnR+aFdbZ1ngaz38KqzcOqlmc7C+aFHXwqapc8HR07L+zIU1GrjSg4fFdGtXlY1fLswsbCDfI0OG1j4V21rbvy5MwLkydiXpg8EReYepCnQYlxT9Uu4SbPdSUKxL78Gk9EgYgoEBEFIqJARBSIiAIRUSAiCkREgYgoEBEFIqJARBSIiAIRUSAiCkREgYgoEBEFIqJARBSIiAIRUSAiCkREgYgoEBEFIqJARP4FIOaA/kQYRJcAAAAASUVORK5CYII="><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEuElEQVR4nO3dS5IaRxQFUOTQ2F6nx96GNbXX6R14QIRxqEWryJufl8k5Q4WAS8alaKCy3pdf//zrBq1+WR2AvSkQEQUiokBEFIiIAhFRICIKRESBiCgQEQUiokBEFIiIAhFRICIKRESBiCgQEQUiokBEFIiIAhFRICIKRESBiCgQEQUiokBEFIjI19UBbrfb7Z8/fv/hv//27e/JSe7kue7Lwsu7PFuXj+aslDwN1hTo+tL837hlkqfZgr+B2lYnueGgu32TPJ+begTq9Qx7vdTkyc0r0Cer8+wJN9ykS54GQ/MsWZ+LJhUo+Rwx4jPIiKP9iDyr1ue6ZR/jrz+9+/9c8ga/0C7rM+OP6I/PreHF8fEm1f7Y7Jhn7fq8ZHiBuqzOsxs2rNHQZe2SZ+36vGr2x/jwjbnCd69Dbbc+Yws04RXw0kPI093UI1CX18fBB6Ed18ev8UQGFui7g2fHV8Z3d3XxKD3tg25bnuXr08YRiIgCEVEgIgpERIGIKBARBSIysEDjvo1o+wZl2le0bXmWr08bRyAiUwvU5UV28JllO67P2AJNeNd46SHk6W72W1j4+jj48HO33foML9DQU1G7nPrZUbVTdScc4WYcgQaditrx1M8uqp2qe/iujPsTTratnG2X9bGxsA8bC2eotnVXntyCq3MkyzRiaeRJLPgm+uA/fruoludzLjD1IE+DlQX6T7VLuMlzXYkCsS+/xhNRICIKRESBiCgQEQUiokBEFIiIAhFRICIKRMS8sB+Q5zqnczzI08C8sNtNnoB5YfJEnFTfwal5riixrafBedtoquW5aPG8sMRJ87mq5bmuxMf4CqrN56qW55k188LW3m21+VzV8rxkwbywtXdebT5XtTyvevefMqrN56qW56fMC+ts6zwN3voIVG0+V7U8V7x1gcjNmxe2/IGqzeeqlqeNIxARBSKiQEQUiIgCEVEgIgpEZN68sOUPVG0+V7U8bRyBiLx1garN56qW5wrzwjrbOk+Dtz4C3erN56qW56cWzAtbe+cHn4r6RvPC1t7tkaeivt28sGqqzeeqlucZGwtfuHMbCz+ytbmDU/NcYV6YPBHzwuSJuMDUgzwNSox7qnYJN3muK1Eg9vXuP2UQUiAiCkREgYgoEBEFIqJARBSIiAIRUSAiCkSkxCmt1X4slOc6p3M8yNPAvLDbTZ6AeWHyRJxU38Gpea4osa3HNprP77zBadt6qs3D2iVP4vCdqdXmYVXLs4s188IOuAjB0DxdHDsv7JiLEAzK09GB88KqzcOqlmc75oV1tnWeBlOPQNXmYVXLsyO/xhOZNy9s+Tys4nnGMS+MuhSIiAIRUSAiCkREgYgoEJF588KWz8Mqnmcc88Koa2qBqs3DqpZnR+aFdbZ1ngaz38KqzcOqlmc7C+aFHXwqapc8HR07L+zIU1GrjSg4fFdGtXlY1fLswsbCDfI0OG1j4V21rbvy5MwLkydiXpg8EReYepCnQYlxT9Uu4SbPdSUKxL78Gk9EgYgoEBEFIqJARBSIiAIRUSAiCkREgYgoEBEFIqJARBSIiAIRUSAiCkREgYgoEBEFIqJARBSIiAIRUSAiCkREgYgoEBEFIqJARP4FIOaA/kQYRJcAAAAASUVORK5CYII=">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Optik">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>Optik Okuyucu</h1><button id="tema" aria-label="Koyu veya açık tema">Tema</button></header>
+<nav class="nav" id="nav"><button data-s="okuma" aria-pressed="true">Okuma</button><button data-s="sinavlar" aria-pressed="false">Sınavlar</button><button data-s="siniflar" aria-pressed="false">Sınıflar</button><button data-s="sablonlar" aria-pressed="false">Optikler</button></nav>
+<main id="okuma"><div id="cam" class="bekle"><video playsinline muted></video></div>
+<div id="bant"><span id="buyuk">Hazır</span><span id="kucuk">Başlat’a basın, optiği kameraya gösterin</span></div>
+<div class="sayac"><div><b id="nOk">0</b><span>Okunan optik</span></div><div><b id="nKon">0</b><span>Kontrol bekleyen</span></div></div>
+<div class="ctl"><button id="btn">Başlat</button><button id="bitir">Bitir</button></div>
+<div class="ayar"><label>Sınav <select id="sv"></select></label><label>Şık sayısı <select id="sik"><option>3</option><option>4</option><option selected>5</option></select></label>
+<label class="dosya">Fotoğraftan oku<input id="dosya" type="file" accept="image/*" multiple></label></div>
+<div class="tabs"><button data-t="hepsi" aria-pressed="true">Tümü</button><button data-t="kon" aria-pressed="false">Kontrol bekleyen</button><button data-t="hata" aria-pressed="false">Hatalı</button></div>
+<ul id="liste"></ul>
+<button id="kopya">Sonuçları kopyala</button>
+<h2>Veri ve eşitleme</h2>
+<div class="wctl"><button id="yedek">Yedek dosyası kaydet</button><label class="dosya">Yedekten geri yükle<input id="geri" type="file" accept=".json,application/json"></label></div>
+<div class="bulutBlok"><label class="sw"><input type="checkbox" id="bulut"> Bulutla eşitle</label><div id="bulutDurum" class="not"></div>
+<button id="senkBtn" style="width:100%;margin-top:8px">Şimdi eşitle</button>
+<p class="not">Açılınca sınıf listeleri, öğrenci adları ve sonuçlar hesabınıza bağlı özel bir bulut alanında saklanır ve aynı hesapla açılan diğer cihazlarla eşitlenir. Kurumunuzun öğrenci verisi kurallarına uygun olduğundan emin olun. Silinen kayıtlar da diğer cihazlardan silinir.</p></div><p class="not" id="yerelNot" hidden>Veriler bu telefonda saklanır. Başka cihaza taşımak veya yedeklemek için “Yedek dosyası kaydet” ve “Yedekten geri yükle” kullanın.</p>
+<canvas id="cv" hidden></canvas><div id="toast" role="status" hidden></div></main>
+<main id="sinavlar" hidden><h2>Yeni sınav</h2><div class="form">
+<input id="eAd" placeholder="Sınav adı"><input id="eTar" type="date"><label>Sınıf<select id="eSinif"></select></label><label>Optik şablonu<select id="eSb"></select></label><input id="eDers" placeholder="Ders (örn. Fen Bilimleri)">
+<div class="iki"><label>Soru sayısı<input id="eN" type="number" min="1" max="20" value="20"></label><label>Şık sayısı<select id="eSik"><option>3</option><option selected>4</option><option>5</option></select></label></div>
+<label>Puanlama<select id="eCeza"><option value="3">Net = Doğru − Yanlış/3</option><option value="4">Net = Doğru − Yanlış/4</option><option value="-1">Net hesaplanmasın (sadece doğru ve yanlış)</option><option value="0">Net = doğru sayısı (yanlış götürmez)</option></select></label>
+<input id="eA" placeholder="A kitapçığı cevap anahtarı (örn. ABCDABCD…)"><input id="eB" placeholder="B kitapçığı anahtarı (varsa)"><textarea id="eK" rows="4" placeholder="Kazanımlar (isteğe bağlı). Her satır: soru no ve kazanım. Örn: 1-3 F.8.2.1 Kuvvet"></textarea><textarea id="eKn" rows="4" placeholder="Konular (isteğe bağlı). Her satır: soru no ve konu. Örn: 1-5 Basınç ya da 6,8 Işık"></textarea>
+<button id="eEkle">Sınavı kaydet</button><div id="eMsg"></div></div>
+<h2>Sınavlarım</h2><ul id="eListe"></ul><h2>Karşılaştırma</h2><button id="kars" style="width:100%">Sınıf ve ders karşılaştırmasını göster</button><div id="karsAlan"></div><div id="sonuc"></div></main>
+<main id="siniflar" hidden><h2>Sınıf ekle</h2><div class="form"><input id="sAd" placeholder="Sınıf adı (örn. 8-A)">
+<textarea id="sOgr" rows="6" placeholder="Her satıra bir öğrenci: numara ad soyad&#10;Excel’den kopyalayıp yapıştırabilirsiniz"></textarea><button id="sEkle">Sınıfı kaydet</button><div id="sMsg"></div></div>
+<h2>Sınıflarım</h2><ul id="sListe"></ul></main>
+<main id="sablonlar" hidden><h2>Kendi optiğini tanıt</h2>
+<p>Boş optiğin düz, net ve tam görünen bir fotoğrafını seçin. Optiğin dört köşesinde siyah kare işaret bulunmalı.</p>
+<label class="dosya">Optik fotoğrafı veya PDF seç<input id="wDosya" type="file" accept="image/*,application/pdf"></label>
+<div id="wAlan" hidden><div id="wMsg" class="wmsg"></div><canvas id="wCv"></canvas>
+<div class="wctl"><button id="wGeri">Geri al</button><button id="wSifir">Baştan başla</button></div>
+<div id="wGiris" hidden><label id="wLA">Satır sayısı<input id="wA" type="number" min="1" max="60" value="10"></label><label id="wLB">Şık sayısı<input id="wB" type="number" min="2" max="5" value="5"></label><button id="wOk">Ekle</button></div>
+<button id="wBitir" hidden style="width:100%;margin-top:8px">Öğrenci numarasına geç</button><button id="wKtYok" hidden style="width:100%;margin-top:8px">Kitapçık alanı yok</button>
+<div id="wSon" hidden><label>Kabarcık boyutu<input id="wR" type="range" min="3" max="60" value="12"></label><input id="wAd" placeholder="Şablon adı (örn. Yayınevi X 40 soru)"><button id="wKaydet">Şablonu kaydet</button></div></div>
+<h2>Şablonlarım</h2><ul id="wListe"></ul></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="omr.js"></script>
+<script src="template.js"></script>
+<script src="app.js"></script>
+</body></html>
