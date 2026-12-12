@@ -168,8 +168,8 @@
     const mk = [], sf = [];
     for (let j = 0; j < n; j++) { if (s[j] >= o.markMin) mk.push(j); else if (s[j] >= o.softMin) sf.push(j); }
     const top = Math.max(...s.slice(0, n));
-    if (mk.length === 1) { const second = sf.filter(j => j !== mk[0]); return { idx: mk[0], durum: second.length ? 'silik' : 'ok' }; }
-    if (mk.length > 1) return { idx: null, durum: 'coklu' };
+    if (mk.length === 1) { const second = sf.filter(j => j !== mk[0]); if (second.some(j => s[j] >= 0.4 * s[mk[0]])) return { idx: null, durum: 'coklu' }; return { idx: mk[0], durum: second.length ? 'silik' : 'ok' }; }
+    if (mk.length > 1) { const o2 = mk.slice().sort((a, b) => s[b] - s[a]); if (s[o2[1]] < 0.65 * s[o2[0]]) return { idx: o2[0], durum: 'ok' }; return { idx: null, durum: 'coklu' }; }
     if (sf.length) return { idx: null, durum: 'belirsiz' };
     return { idx: null, durum: 'bos' };
   }
@@ -213,8 +213,8 @@
       const sc = norm(r), d = decide(sc, n, oo); let durum = d.durum;
       if (sc.slice(n).some(v => v >= o.markMin)) durum = 'gecersiz';
       const best = sc.slice(0, n).indexOf(Math.max(...sc.slice(0, n)));
-      cev.push({ soru: i + 1, deger: d.idx !== null ? F.cevap.options[d.idx] : null, durum, skor: sc.map(v => +v.toFixed(2)) });
-      if (durum !== 'ok' && durum !== 'bos') kontrol.push('Soru ' + (i + 1) + ': ' + durum);
+      cev.push({ soru: i + 1, deger: d.idx !== null ? F.cevap.options[d.idx] : null, durum, aday: sc.slice(0, n).map((v, j) => [v, j]).filter(a => a[0] >= oo.softMin).sort((a, b) => b[0] - a[0]).map(a => F.cevap.options[a[1]]), skor: sc.map(v => +v.toFixed(2)) });
+      if (durum !== 'ok' && durum !== 'bos' && durum !== 'silik') kontrol.push('Soru ' + (i + 1) + ': ' + durum);
     });
     return { ok: true, skor: { ogr: dOg.map(c => norm(c).map(v => +v.toFixed(2))), kt: norm(dKt).map(v => +v.toFixed(2)) }, ogrenciNo: no, ogrenciNoGuvenli: noOk, kitapcik, cevaplar: cev, kontrol,
       kalite: { keskinlik: +sharpness(R).toFixed(3), hataMm: +err.toFixed(2), taban: +base.toFixed(3), esik: +oo.markMin.toFixed(2), donme: loc2.rot, sureMs: Date.now() - t0 } };
