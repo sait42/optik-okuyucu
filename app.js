@@ -1,3 +1,4 @@
+const SURUM="20261212-2017";
 // ===== DersTakip: çekirdek =====
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -171,8 +172,9 @@ function viewAyarlar(){const p=V.profil,t=tema();
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Optik formlar</h2><p class="font-body text-body-sm text-on-surface-variant">Hazır form (20 soru) her zaman kullanılabilir. Kendi basılı optiğinizi (dört köşesinde siyah kare olan) tanıtabilirsiniz.</p><a href="#/sablon" class="'+BTN2+'">'+ic('document_scanner')+'<span>KENDİ OPTİĞİMİ TANIT ('+V.sablonlar.length+' kayıtlı)</span></a></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Yedek</h2><p class="font-body text-body-sm text-on-surface-variant">Veriler bu cihazda saklanır. Cihaz değiştirirken veya yedek için dosya alın.</p><button id="yedek" class="'+BTN2+'">'+ic('download')+'<span>YEDEK DOSYASI KAYDET</span></button><label class="'+BTN2+' cursor-pointer">'+ic('upload')+'<span>YEDEKTEN GERİ YÜKLE</span><input id="geri" type="file" accept=".json,application/json" hidden></label><button id="kopya" class="'+BTN2+'">'+ic('content_copy')+'<span>VERİYİ KOPYALA (JSON)</span></button></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Hatalı okuma listesi</h2><button id="hTem" class="'+BTN2+'">'+ic('delete_sweep')+'<span>LİSTEYİ TEMİZLE ('+V.hatalar.length+')</span></button></section>'+
- '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md text-error">Tehlikeli bölge</h2><button id="hepsi" class="'+BTNH+'">'+ic('warning')+'<span>TÜM VERİLERİ SİL</span></button></section><p class="text-center font-mono text-mono-sm text-on-surface-variant">DersTakip • Aşama 1</p>');
+ '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md text-error">Tehlikeli bölge</h2><button id="hepsi" class="'+BTNH+'">'+ic('warning')+'<span>TÜM VERİLERİ SİL</span></button></section><section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Sürüm</h2><p class="font-mono text-mono-sm text-on-surface-variant">DersTakip '+SURUM+'</p><button id="zorla" class="'+BTN2+'">'+ic('sync')+'<span>GÜNCELLEMEYİ ZORLA</span></button><p class="font-body text-body-sm text-on-surface-variant">Yeni sürüm görünmüyorsa basın. Verileriniz silinmez.</p></section>');
  $$('[data-t]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('optik_tema',b.dataset.t)}catch(e){}viewAyarlar()});
+ $('#zorla').onclick=async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.href=location.pathname+'?yeni='+Date.now()};
  $('#pKay').onclick=()=>{V.profil.ad=$('#pAd').value.trim();vk();toast('Kaydedildi')};
  $('#yedek').onclick=()=>{if(!DL){toast('Dosya kaydetme bu görünümde kullanılamıyor');return}DL.save({filename:'derstakip-yedek-'+new Date().toISOString().slice(0,10)+'.json',data:JSON.stringify(Object.assign({surum:2},bundle()))}).then(()=>toast('Yedek kaydedildi')).catch(e=>toast(e&&e.code==='declined'?'Kaydetme iptal edildi':'Yedek kaydedilemedi'))};
  $('#kopya').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(bundle()));toast('Kopyalandı')}catch(e){toast('Kopyalanamadı')}};
@@ -487,4 +489,4 @@ function uygula(M){V.sinif=M.sinif;V.sinav=M.sinav;V.sablonlar=M.sablonlar;V.sil
 
 // ===== başlangıç =====
 route();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const eski=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(eski)toast('Yeni sürüm yüklendi. Uygulamayı kapatıp açın.')})}
