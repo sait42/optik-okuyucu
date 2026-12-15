@@ -169,7 +169,7 @@
     for (let j = 0; j < n; j++) { if (s[j] >= o.markMin) mk.push(j); else if (s[j] >= o.softMin) sf.push(j); }
     const top = Math.max(...s.slice(0, n));
     if (mk.length === 1) { const second = sf.filter(j => j !== mk[0]); if (second.some(j => s[j] >= 0.4 * s[mk[0]])) return { idx: null, durum: 'coklu' }; return { idx: mk[0], durum: second.length ? 'silik' : 'ok' }; }
-    if (mk.length > 1) { const o2 = mk.slice().sort((a, b) => s[b] - s[a]); if (s[o2[1]] < 0.65 * s[o2[0]]) return { idx: o2[0], durum: 'ok' }; return { idx: null, durum: 'coklu' }; }
+    if (mk.length > 1) { const o2 = mk.slice().sort((a, b) => s[b] - s[a]); if (s[o2[1]] < 0.58 * s[o2[0]]) return { idx: o2[0], durum: 'ok' }; return { idx: null, durum: 'coklu' }; }
     if (sf.length) return { idx: null, durum: 'belirsiz' };
     return { idx: null, durum: 'bos' };
   }
@@ -207,7 +207,7 @@
     let no = '', noOk = true;
     dOg.forEach((c, i) => { const r = decide(norm(c), 10, oo); if (r.durum === 'ok' || r.durum === 'silik') no += r.idx; else { no += '?'; noOk = false; kontrol.push('Öğrenci no ' + (i + 1) + '. hane: ' + r.durum); } });
     let kitapcik = 'A';
-    if (F.kitapcik) { const kt = decide(norm(dKt), 2, oo); kitapcik = kt.idx !== null ? F.kitapcik.options[kt.idx] : null; if (kitapcik === null) kontrol.push('Kitapçık: ' + kt.durum); }
+    if (F.kitapcik) { const kt = decide(norm(dKt), F.kitapcik.options.length, oo); kitapcik = kt.idx !== null ? F.kitapcik.options[kt.idx] : null; if (kitapcik === null) kontrol.push('Kitapçık: ' + kt.durum); }
     const n = o.sikSayisi, cev = [];
     dCv.forEach((r, i) => {
       const sc = norm(r), d = decide(sc, n, oo); let durum = d.durum;
