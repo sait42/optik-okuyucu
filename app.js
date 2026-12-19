@@ -1,10 +1,10 @@
-const SURUM="20261214-1035";
-// ===== DersTakip: çekirdek =====
+const SURUM="20261218-0828";
+// ===== Optik Oku: çekirdek =====
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-let V=Object.assign({sinif:[],sinav:[],aktif:'',sablonlar:[],sil:[],hatalar:[],profil:null,kaz:[],kitap:[],odev:[],deneme:[]},ld('optik_veri',{}));
+let V=Object.assign({sinif:[],sinav:[],aktif:'',sablonlar:[],sil:[],hatalar:[],profil:null,kaz:[],kitap:[],odev:[],deneme:[],hesaplar:{}},ld('optik_veri',{}));
 if(V.profil&&!V.profil.dersler)V.profil.dersler=V.profil.brans?[V.profil.brans]:[];
 const isSinav=s=>!s.tur||s.tur==='sinav';
 const dersler=()=>(V.profil&&V.profil.dersler)||[];
@@ -70,9 +70,11 @@ function detayHtml(sv,x){const key=anah(sv,x.kt)||'';
 function render(h){$('#app').innerHTML=h;window.scrollTo(0,0)}
 const git=h=>{if(location.hash===h)route();else location.hash=h};
 const ROUTES=[];
+const ROL=()=>{try{return localStorage.getItem('optik_rol')}catch(e){return null}};
 function route(){const p=(location.hash||'#/').slice(1)||'/';
  if(st.stream&&!/\/oku$/.test(p))camKapat();
- if(!V.profil&&p!=='/brans'){location.hash='#/brans';return}
+ if(ROL()==='veli'&&p!=='/panel'&&p!=='/giris'){location.hash='#/panel';return}
+ if(!V.profil&&p!=='/brans'&&p!=='/giris'&&p!=='/panel'){location.hash='#/brans';return}
  if(V.profil&&p==='/brans'){location.hash='#/';return}
  for(const[re,fn]of ROUTES){const m=p.match(re);if(m){try{fn(...m.slice(1))}catch(e){console.error(e);render(ust('Hata','Bir sorun oluştu','#/')+'<p class="p-gutter-lg font-body">'+esc(e.message)+'</p>')}return}}
  render(ust('Sayfa bulunamadı','','#/'))}
@@ -160,7 +162,8 @@ function viewAyarlar(){const p=V.profil,t=tema();
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Optik formlar</h2><p class="font-body text-body-sm text-on-surface-variant">Hazır form (20 soru) her zaman kullanılabilir. Kendi basılı optiğinizi (dört köşesinde siyah kare olan) tanıtabilirsiniz.</p><a href="#/sablon" class="'+BTN2+'">'+ic('document_scanner')+'<span>KENDİ OPTİĞİMİ TANIT ('+V.sablonlar.length+' kayıtlı)</span></a><a href="#/formlar" class="'+BTN2+'">'+ic('print')+'<span>HAZIR OPTİK FORMLAR (PDF)</span></a></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Yedek</h2><p class="font-body text-body-sm text-on-surface-variant">Veriler bu cihazda saklanır. Cihaz değiştirirken veya yedek için dosya alın.</p><button id="yedek" class="'+BTN2+'">'+ic('download')+'<span>YEDEK DOSYASI KAYDET</span></button><label class="'+BTN2+' cursor-pointer">'+ic('upload')+'<span>YEDEKTEN GERİ YÜKLE</span><input id="geri" type="file" accept=".json,application/json" hidden></label><button id="kopya" class="'+BTN2+'">'+ic('content_copy')+'<span>VERİYİ KOPYALA (JSON)</span></button></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Hatalı okuma listesi</h2><button id="hTem" class="'+BTN2+'">'+ic('delete_sweep')+'<span>LİSTEYİ TEMİZLE ('+V.hatalar.length+')</span></button></section>'+
- '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md text-error">Tehlikeli bölge</h2><button id="hepsi" class="'+BTNH+'">'+ic('warning')+'<span>TÜM VERİLERİ SİL</span></button></section><section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Sürüm</h2><p class="font-mono text-mono-sm text-on-surface-variant">DersTakip '+SURUM+'</p><button id="zorla" class="'+BTN2+'">'+ic('sync')+'<span>GÜNCELLEMEYİ ZORLA</span></button><p class="font-body text-body-sm text-on-surface-variant">Yeni sürüm görünmüyorsa basın. Verileriniz silinmez.</p></section>');
+ '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Bulut ve veli hesapları</h2><p class="font-body text-body-sm text-on-surface-variant">Sonuçları veli ve öğrencilere yayınlayın, hesap açın.</p><a href="#/bulut" class="'+BTN2+'">'+ic('cloud')+'<span>BULUT VE VELİ HESAPLARI</span></a></section>'+
+ '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md text-error">Tehlikeli bölge</h2><button id="hepsi" class="'+BTNH+'">'+ic('warning')+'<span>TÜM VERİLERİ SİL</span></button></section><section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Sürüm</h2><p class="font-mono text-mono-sm text-on-surface-variant">Optik Oku '+SURUM+'</p><button id="zorla" class="'+BTN2+'">'+ic('sync')+'<span>GÜNCELLEMEYİ ZORLA</span></button><p class="font-body text-body-sm text-on-surface-variant">Yeni sürüm görünmüyorsa basın. Verileriniz silinmez.</p></section>');
  $$('[data-t]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('optik_tema',b.dataset.t)}catch(e){}viewAyarlar()});
  $('#zorla').onclick=async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.href=location.pathname+'?yeni='+Date.now()};
  $('#pKay').onclick=()=>{V.profil.ad=$('#pAd').value.trim();vk();toast('Kaydedildi')};
@@ -180,8 +183,8 @@ function viewHome(){const p=V.profil,ini=(p.ad||'?').split(/\s+/).map(s=>s[0]).s
  '<main class="flex-1 flex flex-col gap-gutter-md"><section aria-label="Ana Modüller" class="grid grid-cols-2 gap-gutter-md">'+kutu('#/siniflar','groups','primary',nS+' Şube','SINIFLAR',nO+' Öğrenci')+kutu('#/kazanimlar','fact_check','tertiary',(V.kaz||[]).length+' Kazanım','KAZANIMLAR','Kütüphane ve başarı')+kutu('#/kitaplar','menu_book','secondary',(V.kitap||[]).length+' Kitap','KİTAPLAR','Testler ve ödevler')+kutu('#/denemeler','leaderboard','warning',V.deneme.length+' Deneme','DENEMELER','LGS tipi, ders bazlı')+'</section>'+
  '<section aria-label="Sınavlar Modülü" class="flex-1 flex flex-col"><a href="#/sinavlar" class="w-full flex-1 min-h-72 bg-primary text-on-primary rounded-md p-gutter-xl flex flex-col justify-between active:scale-95"><div class="flex items-start justify-between"><span class="w-14 h-14 rounded-md bg-surface-container-lowest text-primary flex items-center justify-center">'+ic('qr_code_scanner','text-headline-lg')+'</span><span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-mono text-mono-sm tabular-nums">'+S.length+' Sınav • '+bek+' Bekleyen</span></div><div class="flex items-end justify-between gap-gutter-md"><div class="flex flex-col gap-gutter-xs"><h2 class="font-headline text-display-lg-mobile text-on-primary">SINAVLAR</h2><p class="font-body text-body-md text-on-primary">Sınav oluştur, optik kağıtları otomatik oku, sonuç ve kazanım analizlerini incele.</p></div><span class="w-10 h-10 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shrink-0">'+ic('arrow_forward','text-title-lg')+'</span></div></a></section></main>')}
 function viewBrans(){let cur=new Set(),dg='';
- render('<header class="flex items-center gap-gutter-sm pt-gutter-sm"><div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">'+ic('school','text-headline-md')+'</div><div><span class="font-title text-title-lg text-on-surface block">DersTakip</span><span class="font-body text-body-sm text-on-surface-variant block">Öğretmen Hesabı</span></div></header>'+
- '<section class="flex flex-col gap-gutter-xs"><h1 class="font-headline text-headline-lg text-on-surface">Branşınızı Seçin</h1><p class="font-body text-body-md text-on-surface-variant">Bir veya birden fazla ders seçebilirsiniz. Seçiminiz bir kez yapılır ve sonradan <b>değiştirilemez</b>. Sınav oluştururken bu derslerden birini seçeceksiniz.</p></section>'+
+ render('<header class="flex items-center gap-gutter-sm pt-gutter-sm"><div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">'+ic('school','text-headline-md')+'</div><div><span class="font-title text-title-lg text-on-surface block">Optik Oku</span><span class="font-body text-body-sm text-on-surface-variant block">Öğretmen Hesabı</span></div></header>'+
+ '<a href="#/giris" class="'+BTN2+'">'+ic('family_restroom')+'<span>VELİ / ÖĞRENCİ GİRİŞİ</span></a><section class="flex flex-col gap-gutter-xs"><h1 class="font-headline text-headline-lg text-on-surface">Branşınızı Seçin</h1><p class="font-body text-body-md text-on-surface-variant">Bir veya birden fazla ders seçebilirsiniz. Seçiminiz bir kez yapılır ve sonradan <b>değiştirilemez</b>. Sınav oluştururken bu derslerden birini seçeceksiniz.</p></section>'+
  '<input id="pAd" class="'+INP+'" placeholder="Adınız soyadınız"><section id="brList" class="grid grid-cols-1 gap-gutter-sm">'+BRANS.map(b=>'<button type="button" data-b="'+b[0]+'" class="w-full border rounded-md p-gutter-md flex items-center justify-between text-left"><div class="flex items-center gap-gutter-md"><span class="w-10 h-10 rounded flex items-center justify-center ik">'+ic(b[1],'text-title-lg')+'</span><div><span class="font-title text-title-sm text-on-surface block">'+b[0]+'</span><span class="font-body text-body-sm text-on-surface-variant block">'+b[2]+'</span></div></div><span class="ck text-primary">'+ic('check_circle')+'</span></button>').join('')+'</section><input id="pDiger" class="'+INP+'" placeholder="Branşınızı yazın" hidden><button id="pOk" class="'+BTN+' w-full">DEVAM</button>');
  const stil=()=>{$$('#brList button').forEach(b=>{const on=cur.has(b.dataset.b);b.className='w-full border rounded-md p-gutter-md flex items-center justify-between text-left '+(on?'bg-primary-container border-primary':'bg-surface-container-lowest border-outline-variant');$('.ik',b).className='w-10 h-10 rounded flex items-center justify-center ik '+(on?'bg-primary text-on-primary':'bg-surface-container-low text-on-surface-variant');$('.ck',b).hidden=!on});$('#pDiger').hidden=!cur.has('Diğer')};
  stil();$$('#brList button').forEach(b=>b.onclick=()=>{cur.has(b.dataset.b)?cur.delete(b.dataset.b):cur.add(b.dataset.b);stil()});
@@ -576,6 +579,121 @@ function viewAnahtar(id){const sv=svBul(id);if(!sv)return git('#/sinavlar');cons
  ciz()}
 function lgsKart(D){const sv=svBul(D.dersler[0].sv);if(!sv)return'';const kn=Object.keys(sv.k).length;
  return'<div class="'+KART+' !p-gutter-md flex flex-col gap-gutter-sm"><div class="flex justify-between gap-gutter-sm"><div><h2 class="font-title text-title-md">LGS tek optik (90 soru)</h2><p class="font-body text-body-sm text-on-surface-variant">Bir optikte 6 ders. Anahtarı bir kez girersiniz, sonuçlar derslere bölünür.</p></div><div class="flex flex-col items-end gap-gutter-xs">'+rozet(kn?'Anahtar hazır':'Anahtar yok',kn?'success':'warning')+'<span class="font-mono text-mono-sm text-on-surface-variant">'+okSay(sv)+' optik</span></div></div><div class="grid grid-cols-3 gap-gutter-xs"><a href="#/sinav/'+sv.id+'/anahtar" class="'+BTN2+' !px-gutter-xs !py-gutter-sm text-label-md">ANAHTAR</a><a href="#/sinav/'+sv.id+'/oku" class="'+BTN+' !px-gutter-xs !py-gutter-sm text-label-md">OKU</a><a href="#/sinav/'+sv.id+'/analiz" class="'+BTN2+' !px-gutter-xs !py-gutter-sm text-label-md">SORU ANALİZİ</a></div><p class="font-body text-body-sm text-on-surface-variant">'+D.dersler.map(d=>esc(d.ad)+' '+d.n).join(', ')+'</p></div>'}
+
+// ===== Bulut: öğretmen girişi, yayın, veli/öğrenci hesapları ve paneli (Firebase) =====
+ROUTES.push([/^\/giris$/,viewGiris],[/^\/panel$/,viewPanel],[/^\/bulut$/,viewBulut]);
+const FBB='https://www.gstatic.com/firebasejs/10.12.2/';
+const FB={ok:false,
+ var:()=>typeof FIREBASE_CFG!=='undefined'&&!!FIREBASE_CFG&&!!FIREBASE_CFG.apiKey,
+ async init(){if(this.ok)return;const[A,Au,Fs]=await Promise.all(['app','auth','firestore'].map(m=>import(FBB+'firebase-'+m+'.js')));Object.assign(this,{A,Au,Fs});this.app=A.initializeApp(FIREBASE_CFG);this.auth=Au.getAuth(this.app);this.db=Fs.getFirestore(this.app);
+  await new Promise(r=>{const u=Au.onAuthStateChanged(this.auth,()=>{u();r()})});this.ok=true},
+ kul(){return this.auth.currentUser},
+ async giris(e,s){return(await this.Au.signInWithEmailAndPassword(this.auth,e,s)).user},
+ async kayit(e,s){return(await this.Au.createUserWithEmailAndPassword(this.auth,e,s)).user},
+ async sifirla(e){await this.Au.sendPasswordResetEmail(this.auth,e)},
+ async ikincil(e,s){const ap=this.A.initializeApp(FIREBASE_CFG,'ik'+Date.now()),au=this.Au.getAuth(ap),u=(await this.Au.createUserWithEmailAndPassword(au,e,s)).user;await this.Au.signOut(au);await this.A.deleteApp(ap);return u.uid},
+ async cikis(){await this.Au.signOut(this.auth)},
+ doc(y){return this.Fs.doc(this.db,...y.split('/'))},
+ async oku(y){const d=await this.Fs.getDoc(this.doc(y));return d.exists()?d.data():null},
+ async liste(y){const s=await this.Fs.getDocs(this.Fs.collection(this.db,...y.split('/')));return s.docs.map(d=>Object.assign({_id:d.id},d.data()))},
+ async yaz(y,v){await this.Fs.setDoc(this.doc(y),v)},
+ async sil(y){await this.Fs.deleteDoc(this.doc(y))},
+ async toplu(L){for(let i=0;i<L.length;i+=400){const b=this.Fs.writeBatch(this.db);L.slice(i,i+400).forEach(([y,v])=>b.set(this.doc(y),v));await b.commit()}}};
+const BK={tid:null,kod:null};
+const HATA={'auth/invalid-credential':'E-posta veya şifre yanlış','auth/wrong-password':'Şifre yanlış','auth/user-not-found':'Hesap bulunamadı','auth/invalid-email':'E-posta geçersiz','auth/email-already-in-use':'Bu e-posta ile hesap zaten var','auth/weak-password':'Şifre en az 6 karakter olmalı','auth/network-request-failed':'İnternet bağlantısı yok','permission-denied':'Bu işlem için yetkiniz yok','auth/too-many-requests':'Çok fazla deneme, biraz bekleyin'};
+const hataM=e=>HATA[e&&e.code]||(e&&e.message)||'Bir sorun oluştu';
+const sifUret=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const eposta=(rol,no,kod)=>(rol==='veli'?'v':'o')+no+'@'+kod+'.derstakip.app';
+const ogrAdi=no=>{for(const c of V.sinif){const o=c.ogr.find(z=>z.no===no);if(o)return o.ad}return''};
+const hsh=s=>{let x=0;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return x};
+const kurulumYok=()=>'<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Bulut kurulumu gerekli</h2><p class="font-body text-body-md text-on-surface-variant">Veli ve öğrenci hesapları için Firebase projesi bağlanmalı. Kurulum yönergesini izleyip <b>firebase-config.js</b> dosyasını GitHub’a yükleyin.</p></section>';
+// ---- yayın belgeleri
+function ozetGrup(sv,x,m){const key=anah(sv,x.kt)||'',G={};for(const q in(m||{}))(G[m[q]]=G[m[q]]||[]).push(+q);return Object.entries(G).map(([k,qs])=>{qs.sort((a,b)=>a-b);const d=qs.filter(q=>x.cev[q-1]===key[q-1]).length,y=qs.filter(q=>!bosM(x.cev[q-1])&&x.cev[q-1]!==key[q-1]).length;return{k,q:qs.join(', '),d,y,b:qs.length-d-y,p:Math.round(100*d/qs.length)}})}
+function belgeler(){const tid=BK.tid,L=[['ogretmenler/'+tid,{ad:V.profil.ad||'',kod:BK.kod,dersler:V.profil.dersler}]],P='ogretmenler/'+tid+'/ogrenciler/';
+ for(const c of V.sinif)for(const o of c.ogr)L.push([P+o.no,{no:o.no,ad:o.ad,sinif:c.ad}]);
+ for(const sv of V.sinav){if(sv.tur==='deneme')continue;const A=analiz(sv.id),ort={};for(const[cn,G]of sinifGrup(A.R))ort[cn]=G.reduce((t,r)=>t+r.g.puan,0)/G.length;
+  for(const r of A.R){const key=anah(sv,r.x.kt)||'';L.push([P+r.x.no+'/sonuclar/'+sv.id,{tur:sv.tur||'sinav',ad:sv.ad,tarih:sv.tarih||'',ders:sv.ders||'',n:sv.n,d:r.g.d,y:r.g.y,b:r.g.b,dy:!!r.g.dy,net:r.g.net,puan:r.g.puan,sinifOrt:+(ort[r.cn]||0).toFixed(1),ozet:Array.from({length:sv.n},(_,q)=>bosM(r.x.cev[q])?'B':r.x.cev[q]===key[q]?'D':'Y').join(''),kz:ozetGrup(sv,r.x,sv.kz),kn:ozetGrup(sv,r.x,sv.kn)}])}}
+ for(const D of V.deneme){const R=denemeVeri(D),mx=dMax(D),G=sinifGrup(R),ort={};for(const[cn,A]of G)ort[cn]=A.reduce((t,r)=>t+r.net,0)/A.length;
+  for(const r of R)L.push([P+r.no+'/sonuclar/'+D.id,{tur:'deneme',ad:D.ad,tarih:D.tarih||'',ders:'Deneme',n:mx,net:r.net,puan:+(100*r.net/mx).toFixed(1),lgsPuan:r.puan,sinifOrt:+(100*(ort[r.cn]||0)/mx).toFixed(1),dersler:D.dersler.map(d=>{const g=r.per[dk(d)];return{ad:d.ad,n:d.n,d:g?g.d:0,y:g?g.y:0,b:g?g.b:d.n,net:g?g.net:0}})}])}
+ for(const o of V.odev){const sv=svBul(o.ref);for(const s of odevHedef(o))L.push([P+s.no+'/odevler/'+o.id,{ad:sv?sv.ad:'Ödev',tur:sv?(sv.tur||'sinav'):'',son:o.son||'',acik:o.acik||'',yapildi:odevYapildi(o,s.no),t:o.t||0}])}
+ return L}
+async function yayinla(dur){const tid=BK.tid;
+ let im={};try{im=JSON.parse(localStorage.getItem('optik_yayin_'+tid)||'{}')}catch(e){}const L=belgeler(),Y=[];
+ for(const[y,v]of L){const h=hsh(JSON.stringify(v));if(im[y]!==h)Y.push([y,v,h])}
+ let n=0;for(let i=0;i<Y.length;i+=200){await FB.toplu(Y.slice(i,i+200).map(a=>[a[0],a[1]]));Y.slice(i,i+200).forEach(a=>im[a[0]]=a[2]);n=Math.min(Y.length,i+200);if(dur)dur(n+' / '+Y.length+' belge yazıldı')}
+ try{localStorage.setItem('optik_yayin_'+tid,JSON.stringify(im))}catch(e){}return{yazilan:Y.length,toplam:L.length}}
+async function hesapOlustur(no,rol){const e=eposta(rol,no,BK.kod),s=sifUret(),uid=await FB.ikincil(e,s);
+ await FB.yaz('kullanicilar/'+uid,{rol,tid:BK.tid,no,ad:ogrAdi(no)});V.hesaplar[no+'|'+rol]={s,kod:BK.kod,uid,t:Date.now()};vk();return{e,s}}
+async function yedekYaz(){const s=JSON.stringify(bundle()),P=[],b='ogretmenler/'+BK.tid+'/yedek/';for(let i=0;i<s.length;i+=90000)P.push(s.slice(i,i+90000));const m=await FB.oku(b+'meta'),on=m?m.n:0;
+ for(let i=0;i<P.length;i++)await FB.yaz(b+'p'+i,{s:P[i]});await FB.yaz(b+'meta',{n:P.length,t:Date.now()});for(let i=P.length;i<on;i++)await FB.sil(b+'p'+i)}
+async function yedekOku(){const b='ogretmenler/'+BK.tid+'/yedek/',m=await FB.oku(b+'meta');if(!m)return null;let s='';for(let i=0;i<m.n;i++){const d=await FB.oku(b+'p'+i);if(!d)throw new Error('Yedek eksik');s+=d.s}return JSON.parse(s)}
+// ---- öğretmen: bulut sayfası
+async function viewBulut(){
+ const yuk=m=>render(ust('Bulut ve Veli Hesapları','Öğretmen girişi, yayın ve hesaplar','#/ayarlar')+'<p class="p-gutter-lg font-body text-body-md text-on-surface-variant">'+m+'</p>');
+ if(!FB.var()){render(ust('Bulut ve Veli Hesapları','','#/ayarlar')+kurulumYok());return}
+ yuk('Bağlanıyor…');try{await FB.init()}catch(e){yuk('Bulut servisine bağlanılamadı. İnternet bağlantınızı kontrol edin.');return}
+ const u=FB.kul();
+ if(!u||/\.derstakip\.app$/.test(u.email||'')){
+  render(ust('Öğretmen Girişi','Bulut ve veli hesapları için','#/ayarlar')+'<section class="'+KART+' flex flex-col gap-gutter-sm"><input id="bE" type="email" class="'+INP+'" placeholder="E-posta" autocomplete="username"><input id="bS" type="password" class="'+INP+'" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password"><button id="bG" class="'+BTN+'">GİRİŞ YAP</button><button id="bK" class="'+BTN2+'">YENİ HESAP OLUŞTUR</button><button id="bU" class="px-gutter-sm py-gutter-xs font-body text-body-sm text-primary underline">Şifremi unuttum</button><p id="bM" class="font-body text-body-sm text-error"></p></section>');
+  const al=()=>[$('#bE').value.trim(),$('#bS').value],hata=e=>{$('#bM').textContent=hataM(e)};
+  $('#bG').onclick=async()=>{const[e,s]=al();try{await FB.giris(e,s);viewBulut()}catch(x){hata(x)}};
+  $('#bK').onclick=async()=>{const[e,s]=al();try{await FB.kayit(e,s);viewBulut()}catch(x){hata(x)}};
+  $('#bU').onclick=async()=>{const[e]=al();if(!e){$('#bM').textContent='Önce e-postanızı yazın';return}try{await FB.sifirla(e);toast('Şifre sıfırlama bağlantısı gönderildi')}catch(x){hata(x)}};return}
+ BK.tid=u.uid;BK.kod=u.uid.slice(0,6).toLowerCase();
+ const rowH=(c,o)=>{const v=V.hesaplar[o.no+'|veli'],g=V.hesaplar[o.no+'|ogrenci'];return'<div class="py-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs"><span class="font-body text-body-md"><span class="font-mono text-mono-sm text-on-surface-variant">'+esc(o.no)+'</span> '+esc(o.ad)+'</span><div class="grid grid-cols-2 gap-gutter-sm"><button data-h="veli" data-no="'+esc(o.no)+'" class="'+(v?BTN2:BTN)+' !py-gutter-sm text-label-md" '+(v?'disabled':'')+'>'+(v?'Veli hesabı var':'Veli hesabı aç')+'</button><button data-h="ogrenci" data-no="'+esc(o.no)+'" class="'+(g?BTN2:BTN)+' !py-gutter-sm text-label-md" '+(g?'disabled':'')+'>'+(g?'Öğrenci hesabı var':'Öğrenci hesabı aç')+'</button></div></div>'};
+ render(ust('Bulut ve Veli Hesapları',u.email,'#/ayarlar')+
+ '<section class="'+KART+' flex flex-col gap-gutter-xs"><span class="font-body text-body-sm text-on-surface-variant">Öğretmen kodunuz (velilere verilecek)</span><span class="font-mono text-headline-md text-primary">'+BK.kod+'</span></section>'+
+ '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Sonuçları yayınla</h2><p class="font-body text-body-sm text-on-surface-variant">Öğrenci listeniz, sınav, test, deneme sonuçları ve ödevler buluta yazılır. Veli ve öğrenci yalnızca kendi bilgilerini görür. Yalnızca değişenler yazılır.</p><button id="bY" class="'+BTN+'">'+ic('cloud_upload')+'<span>ŞİMDİ YAYINLA</span></button><p id="bD" class="font-mono text-mono-sm text-on-surface-variant"></p></section>'+
+ '<section class="'+KART+'"><h2 class="font-title text-title-md mb-gutter-sm">Hesaplar</h2><p class="font-body text-body-sm text-on-surface-variant mb-gutter-sm">Hesap açılınca şifre bir kez oluşturulur ve bu cihazda saklanır.</p>'+(V.sinif.map(c=>'<details class="mb-gutter-sm"><summary class="cursor-pointer font-title text-title-sm">'+esc(c.ad)+' <span class="font-body text-body-sm text-on-surface-variant">'+c.ogr.length+' öğrenci</span></summary><button data-toplu="'+c.id+'" class="'+BTN2+' w-full mt-gutter-sm !py-gutter-sm">TÜM SINIFA VELİ HESABI AÇ</button>'+c.ogr.slice().sort((a,b)=>sirala(a.no,b.no)).map(o=>rowH(c,o)).join('')+'</details>').join('')||bosEkran('Önce sınıf ekleyin.'))+'<button id="bL" class="'+BTN2+' w-full mt-gutter-sm">'+ic('picture_as_pdf')+'<span>KİMLİK LİSTESİ (PDF)</span></button></section>'+
+ '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Bulut yedeği</h2><div class="grid grid-cols-2 gap-gutter-sm"><button id="yY" class="'+BTN2+'">BULUTA YEDEKLE</button><button id="yO" class="'+BTN2+'">GERİ YÜKLE</button></div></section>'+
+ '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md text-error">Kişisel veriler</h2><p class="font-body text-body-sm text-on-surface-variant">Öğrenci adı ve sonuçlarını yayınlayan sizsiniz. Kurumunuzun izin ve aydınlatma gereklilikleri sizin sorumluluğunuzdadır. Aşağıdaki düğme buluttaki tüm öğrenci verilerini ve hesap erişimlerini siler.</p><button id="bSil" class="'+BTNH+'">'+ic('delete_forever')+'<span>BULUTTAKİ ÖĞRENCİ VERİLERİNİ SİL</span></button></section>'+
+ '<button id="bC" class="'+BTN2+'">'+ic('logout')+'<span>ÇIKIŞ YAP</span></button>');
+ const dur=m=>{const e=$('#bD');if(e)e.textContent=m};
+ $('#bY').onclick=async()=>{dur('Yayınlanıyor…');try{const r=await yayinla(dur);dur(r.yazilan?r.yazilan+' belge yayınlandı (toplam '+r.toplam+')':'Her şey güncel ('+r.toplam+' belge)')}catch(x){dur('Hata: '+hataM(x))}};
+ $$('[data-h]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await hesapOlustur(b.dataset.no,b.dataset.h);toast('Hesap açıldı. Şifre: '+r.s);viewBulut()}catch(x){b.disabled=false;toast(hataM(x))}});
+ $$('[data-toplu]').forEach(b=>b.onclick=async()=>{const c=sinifBul(b.dataset.toplu);let n=0;b.disabled=true;for(const o of c.ogr){if(V.hesaplar[o.no+'|veli'])continue;try{await hesapOlustur(o.no,'veli');n++;b.textContent=n+' hesap açıldı…'}catch(x){toast(o.ad+': '+hataM(x))}}toast(n+' veli hesabı açıldı');viewBulut()});
+ $('#bL').onclick=()=>{const R=[['Sınıf','Öğrenci no','Ad Soyad','Hesap','Öğretmen kodu','Kullanıcı (numara)','Şifre']];for(const c of V.sinif)for(const o of c.ogr)for(const rol of['veli','ogrenci']){const h=V.hesaplar[o.no+'|'+rol];if(h)R.push([c.ad,o.no,o.ad,rol==='veli'?'Veli':'Öğrenci',h.kod,o.no,h.s])}
+  if(R.length<2){toast('Önce hesap açın');return}pdf('kimlik-listesi.pdf','Veli ve öğrenci giriş bilgileri',[{ad:'Giriş bilgileri',rows:R}])};
+ $('#yY').onclick=async()=>{try{await yedekYaz();toast('Buluta yedeklendi')}catch(x){toast(hataM(x))}};
+ $('#yO').onclick=async()=>{try{const B=await yedekOku();if(!B){toast('Bulutta yedek yok');return}uygula(birles(bundle(),B));toast('Yedek geri yüklendi, mevcut verilerle birleştirildi')}catch(x){toast(hataM(x))}};
+ $('#bC').onclick=async()=>{await FB.cikis();viewBulut()};
+ onay($('#bSil'),async()=>{try{const P='ogretmenler/'+BK.tid+'/ogrenciler/';for(const s of await FB.liste(P.slice(0,-1))){for(const a of['sonuclar','odevler'])for(const d of await FB.liste(P+s._id+'/'+a))await FB.sil(P+s._id+'/'+a+'/'+d._id);await FB.sil(P+s._id)}
+  for(const k in V.hesaplar){const h=V.hesaplar[k];try{await FB.sil('kullanicilar/'+h.uid)}catch(e){}}V.hesaplar={};vk();try{localStorage.removeItem('optik_yayin_'+BK.tid)}catch(e){}toast('Buluttaki öğrenci verileri silindi');viewBulut()}catch(x){toast(hataM(x))}},'Tüm bulut verisi silinecek. Tekrar basın')}
+// ---- veli / öğrenci girişi ve paneli
+const rolSet=v=>{try{v?localStorage.setItem('optik_rol',v):localStorage.removeItem('optik_rol')}catch(e){}};
+function viewGiris(){let rol='veli',kod='';try{kod=localStorage.getItem('optik_kod')||''}catch(e){}
+ if(!FB.var()){render(ust('Veli / Öğrenci Girişi','','#/brans')+kurulumYok());return}
+ render(ust('Veli / Öğrenci Girişi','Öğretmeninizin verdiği bilgilerle girin',V.profil?'#/ayarlar':'#/brans')+'<section class="'+KART+' flex flex-col gap-gutter-sm"><div class="grid grid-cols-2 gap-gutter-sm"><button data-r="veli" class="py-gutter-md rounded font-label text-title-sm">VELİ</button><button data-r="ogrenci" class="py-gutter-md rounded font-label text-title-sm">ÖĞRENCİ</button></div><input id="gK" class="'+INP+'" placeholder="Öğretmen kodu" autocapitalize="none" value="'+esc(kod)+'"><input id="gN" class="'+INP+'" inputmode="numeric" placeholder="Öğrenci numarası"><input id="gS" type="password" class="'+INP+'" placeholder="Şifre" autocomplete="current-password"><button id="gG" class="'+BTN+'">GİRİŞ YAP</button><p id="gM" class="font-body text-body-sm text-error"></p></section>');
+ const stil=()=>$$('[data-r]').forEach(b=>b.className='py-gutter-md rounded font-label text-title-sm '+(b.dataset.r===rol?'bg-primary text-on-primary':'bg-surface-container-lowest border border-outline-variant text-on-surface'));stil();
+ $$('[data-r]').forEach(b=>b.onclick=()=>{rol=b.dataset.r;stil()});
+ $('#gG').onclick=async()=>{const k=$('#gK').value.trim().toLowerCase(),no=$('#gN').value.trim(),s=$('#gS').value,m=$('#gM');if(!k||!/^\d+$/.test(no)||!s){m.textContent='Öğretmen kodu, öğrenci numarası ve şifreyi yazın';return}
+  m.textContent='Giriş yapılıyor…';try{await FB.init();const u=await FB.giris(eposta(rol,no,k),s),p=await FB.oku('kullanicilar/'+u.uid);if(!p){await FB.cikis();m.textContent='Hesap bulunamadı';return}
+   try{localStorage.setItem('optik_kod',k)}catch(e){}rolSet('veli');git('#/panel')}catch(x){m.textContent=hataM(x)}}}
+let pnTab='sinav';
+async function viewPanel(){const yuk=m=>render('<p class="p-gutter-xl text-center font-body text-body-md text-on-surface-variant">'+m+'</p>');
+ if(!FB.var()){render(kurulumYok());return}yuk('Yükleniyor…');
+ let p,S=[],O=[];try{await FB.init();const u=FB.kul();if(!u||!/\.derstakip\.app$/.test(u.email||'')){rolSet(null);git('#/giris');return}
+  p=await FB.oku('kullanicilar/'+u.uid);if(!p){await FB.cikis();rolSet(null);git('#/giris');return}
+  const b='ogretmenler/'+p.tid+'/ogrenciler/'+p.no;S=await FB.liste(b+'/sonuclar');O=await FB.liste(b+'/odevler')}catch(x){yuk('Bilgiler alınamadı: '+esc(hataM(x))+'. İnternet bağlantınızı kontrol edin.');return}
+ S.sort((a,b)=>(a.tarih||'').localeCompare(b.tarih||''));const bugun=new Date().toISOString().slice(0,10),pr=s=>s.tur==='deneme'?s.net+' net':(s.dy?'%'+s.puan:s.net+' net');
+ const T=[['sinav','Sınavlar'],['odev','Ödevler'],['analiz','Analizler']];let g='';
+ if(pnTab==='sinav')g=S.length?S.slice().reverse().map(s=>'<details class="'+KART+'"><summary class="cursor-pointer flex items-start justify-between gap-gutter-sm"><div><h3 class="font-title text-title-md text-on-surface">'+esc(s.ad)+'</h3><p class="font-body text-body-sm text-on-surface-variant">'+tr(s.tarih)+', '+esc(s.ders||'')+(s.tur==='test'?' (Test)':s.tur==='deneme'?' (Deneme)':'')+'</p></div><div class="text-right shrink-0"><p class="font-mono text-mono-md text-primary">'+pr(s)+'</p><p class="font-mono text-mono-sm text-on-surface-variant">'+(s.tur==='deneme'?'sınıf ort. %'+s.sinifOrt:s.d+'D '+s.y+'Y '+s.b+'B')+'</p></div></summary>'+panelDetay(s)+'</details>').join(''):bosEkran('Henüz sınav sonucu yok.');
+ else if(pnTab==='odev')g=O.length?O.slice().sort((a,b)=>(a.son||'9').localeCompare(b.son||'9')).map(o=>{const gec=!o.yapildi&&o.son&&o.son<bugun;return'<div class="'+KART+' !p-gutter-md flex flex-col gap-gutter-xs"><div class="flex justify-between gap-gutter-sm"><h3 class="font-title text-title-sm">'+esc(o.ad)+'</h3>'+rozet(o.yapildi?'Yapıldı':gec?'Süresi geçti':'Bekliyor',o.yapildi?'success':gec?'error':'warning')+'</div><p class="font-body text-body-sm text-on-surface-variant">Son teslim '+tr(o.son)+(o.acik?'. '+esc(o.acik):'')+'</p></div>'}).join(''):bosEkran('Ödev yok.');
+ else g=panelAnaliz(S);
+ render('<header class="flex items-center justify-between pt-gutter-sm"><div><h1 class="font-title text-title-lg text-on-surface">'+esc(p.ad)+'</h1><p class="font-body text-body-sm text-on-surface-variant">'+(p.rol==='veli'?'Veli paneli':'Öğrenci paneli')+', No '+esc(p.no)+'</p></div><button id="pC" class="'+BTN2+' !py-gutter-sm">'+ic('logout')+'</button></header><nav class="grid grid-cols-3 gap-gutter-sm">'+T.map(t=>'<button data-t="'+t[0]+'" class="px-gutter-sm py-gutter-md rounded font-label text-title-sm '+(pnTab===t[0]?'bg-primary text-on-primary':'bg-surface-container-lowest border border-outline-variant text-on-surface')+'">'+t[1]+'</button>').join('')+'</nav>'+g);
+ $$('nav button').forEach(b=>b.onclick=()=>{pnTab=b.dataset.t;viewPanel()});
+ $('#pC').onclick=async()=>{try{await FB.cikis()}catch(e){}rolSet(null);git('#/giris')}}
+function panelDetay(s){if(s.tur==='deneme')return'<div class="pt-gutter-sm flex flex-col gap-gutter-xs">'+(s.dersler||[]).map(d=>'<div class="flex justify-between font-body text-body-sm border-t border-outline-variant pt-gutter-xs"><span>'+esc(d.ad)+'</span><span class="font-mono">'+d.d+'D '+d.y+'Y '+d.b+'B, '+d.net+' net</span></div>').join('')+'</div>';
+ const ch=(s.ozet||'').split('').map((c,i)=>'<span class="font-mono text-mono-sm px-gutter-xs rounded '+(c==='D'?'bg-success-container text-on-success-container':c==='B'?'bg-surface-container text-on-surface-variant':'bg-error-container text-on-error-container')+'">'+(i+1)+(c==='D'?'✓':c==='B'?'–':'✗')+'</span>').join(' ');
+ const tb=(b,A)=>A&&A.length?'<p class="font-title text-title-sm mt-gutter-sm">'+b+'</p>'+A.slice().sort((a,c)=>a.p-c.p).map(a=>'<div class="py-gutter-xs border-t border-outline-variant"><div class="flex justify-between gap-gutter-sm"><span class="font-body text-body-sm">'+esc(a.k)+'</span><span class="font-mono text-mono-sm shrink-0">%'+a.p+'</span></div>'+bar(a.p,a.p>=70?'success':a.p>=40?'warning':'error')+'</div>').join(''):'';
+ return'<div class="flex flex-wrap gap-1 pt-gutter-sm">'+ch+'</div><p class="font-body text-body-sm text-on-surface-variant mt-gutter-sm">Sınıf ortalaması %'+s.sinifOrt+'</p>'+tb('Kazanım',s.kz)+tb('Konu',s.kn)}
+function panelAnaliz(S){if(!S.length)return bosEkran('Analiz için sonuç gerekli.');const yz=s=>s.tur==='deneme'?100*s.net/s.n:s.puan;
+ const gel='<section class="'+KART+'"><h2 class="font-title text-title-md mb-gutter-sm">Başarı gelişimi (%)</h2>'+cizgi(S.map(s=>[s.ad,yz(s)]))+'</section>';
+ const D={};S.filter(s=>s.tur!=='deneme').forEach(s=>{(D[s.ders]=D[s.ders]||[]).push(s.puan)});
+ const ders=Object.keys(D).length?'<h2 class="font-title text-title-md">Ders bazında ortalama</h2><section class="'+KART+' flex flex-col gap-gutter-sm">'+Object.entries(D).map(([d,A])=>{const o=A.reduce((a,b)=>a+b,0)/A.length;return'<div class="flex flex-col gap-gutter-xs"><div class="flex justify-between"><span class="font-title text-title-sm">'+esc(d)+'</span><span class="font-mono text-mono-sm">%'+o.toFixed(0)+'</span></div>'+bar(o,o>=70?'success':o>=40?'warning':'error')+'</div>'}).join('')+'</section>':'';
+ const K={};S.forEach(s=>(s.kz||[]).forEach(k=>{const m=K[k.k]||(K[k.k]={d:0,t:0});m.d+=k.d;m.t+=k.d+k.y+k.b}));const KL=Object.entries(K).map(([k,m])=>[k,100*m.d/(m.t||1)]).sort((a,b)=>a[1]-b[1]).slice(0,10);
+ const kz=KL.length?'<h2 class="font-title text-title-md">Çalışılması gereken kazanımlar</h2>'+KL.map(([k,p])=>'<div class="'+KART+' !p-gutter-md flex flex-col gap-gutter-xs"><div class="flex justify-between gap-gutter-sm"><span class="font-title text-title-sm">'+esc(k)+'</span><span class="font-mono text-mono-sm shrink-0">%'+p.toFixed(0)+'</span></div>'+bar(p,p>=70?'success':p>=40?'warning':'error')+'</div>').join(''):'';
+ return gel+ders+kz}
 
 // ===== başlangıç =====
 route();
