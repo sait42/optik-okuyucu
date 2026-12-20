@@ -1,4 +1,4 @@
-const SURUM="20261218-0828";
+const SURUM="20261219-1519";
 // ===== Optik Oku: çekirdek =====
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
