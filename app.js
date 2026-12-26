@@ -1,4 +1,4 @@
-const SURUM="20261219-1519";
+const SURUM="20261224-1521";
 // ===== Optik Oku: çekirdek =====
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -159,7 +159,7 @@ function viewAyarlar(){const p=V.profil,t=tema();
  render(ust('Ayarlar','Profil, tema, optik şablonları ve veri','#/')+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Profil</h2><input id="pAd" class="'+INP+'" value="'+esc(p.ad||'')+'" placeholder="Adınız soyadınız"><p class="font-body text-body-sm text-on-surface-variant">Branş: <b>'+esc(dersler().join(', '))+'</b> (değiştirilemez)</p><button id="pKay" class="'+BTN2+'">ADI KAYDET</button></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Tema</h2><div class="grid grid-cols-2 gap-gutter-sm"><button data-t="light" class="px-gutter-md py-gutter-md rounded font-label text-title-sm '+(t==='light'?'bg-primary text-on-primary':'bg-surface-container-lowest border border-outline-variant')+'">Açık</button><button data-t="dark" class="px-gutter-md py-gutter-md rounded font-label text-title-sm '+(t==='dark'?'bg-primary text-on-primary':'bg-surface-container-lowest border border-outline-variant')+'">Koyu</button></div></section>'+
- '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Optik formlar</h2><p class="font-body text-body-sm text-on-surface-variant">Hazır form (20 soru) her zaman kullanılabilir. Kendi basılı optiğinizi (dört köşesinde siyah kare olan) tanıtabilirsiniz.</p><a href="#/sablon" class="'+BTN2+'">'+ic('document_scanner')+'<span>KENDİ OPTİĞİMİ TANIT ('+V.sablonlar.length+' kayıtlı)</span></a><a href="#/formlar" class="'+BTN2+'">'+ic('print')+'<span>HAZIR OPTİK FORMLAR (PDF)</span></a></section>'+
+ '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Optik formlar</h2><p class="font-body text-body-sm text-on-surface-variant">Hazır form (20 soru) her zaman kullanılabilir. Kendi basılı optiğinizi (dört köşesinde siyah kare olan) tanıtabilirsiniz.</p><a href="#/sablon" class="'+BTN2+'">'+ic('document_scanner')+'<span>KENDİ OPTİĞİMİ TANIT ('+V.sablonlar.length+' kayıtlı)</span></a><a href="#/formlar" class="'+BTN2+'">'+ic('print')+'<span>OPTİK FORMLARI İNDİR (PDF)</span></a></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Yedek</h2><p class="font-body text-body-sm text-on-surface-variant">Veriler bu cihazda saklanır. Cihaz değiştirirken veya yedek için dosya alın.</p><button id="yedek" class="'+BTN2+'">'+ic('download')+'<span>YEDEK DOSYASI KAYDET</span></button><label class="'+BTN2+' cursor-pointer">'+ic('upload')+'<span>YEDEKTEN GERİ YÜKLE</span><input id="geri" type="file" accept=".json,application/json" hidden></label><button id="kopya" class="'+BTN2+'">'+ic('content_copy')+'<span>VERİYİ KOPYALA (JSON)</span></button></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Hatalı okuma listesi</h2><button id="hTem" class="'+BTN2+'">'+ic('delete_sweep')+'<span>LİSTEYİ TEMİZLE ('+V.hatalar.length+')</span></button></section>'+
  '<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Bulut ve veli hesapları</h2><p class="font-body text-body-sm text-on-surface-variant">Sonuçları veli ve öğrencilere yayınlayın, hesap açın.</p><a href="#/bulut" class="'+BTN2+'">'+ic('cloud')+'<span>BULUT VE VELİ HESAPLARI</span></a></section>'+
@@ -276,7 +276,7 @@ function islem(r){
 const tplOf=()=>tplSv(curSv);
 const oku=(w,h)=>OMR.readForm(cx.getImageData(0,0,w,h),tplOf(),{sikSayisi:curSv.sik});
 function tik(){if(!st.run)return;if(st.paused){setTimeout(tik,200);return}const vid=$('#vid');
- if(!st.busy&&vid&&vid.videoWidth){st.busy=true;const w=Math.min(1280,vid.videoWidth),h=Math.round(w*vid.videoHeight/vid.videoWidth);cv.width=w;cv.height=h;cx.drawImage(vid,0,0,w,h);
+ if(!st.busy&&vid&&vid.videoWidth){st.busy=true;const w=Math.min(1920,vid.videoWidth),h=Math.round(w*vid.videoHeight/vid.videoWidth);cv.width=w;cv.height=h;cx.drawImage(vid,0,0,w,h);
   let r;try{r=oku(w,h)}catch(e){r={ok:false,neden:'hata'}}islem(r);st.busy=false}
  setTimeout(tik,100)}
 function camKapat(){st.run=false;if(st.stream){st.stream.getTracks().forEach(t=>t.stop());st.stream=null}}
@@ -298,7 +298,7 @@ function viewOku(id){const sv=svBul(id);if(!sv)return git('#/sinavlar');curSv=sv
  '<section class="flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Kontrol Listesi</h2><div id="kon" class="flex flex-col gap-gutter-sm"></div></section><section class="flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">Hatalı Okumalar</h2><div id="hat" class="flex flex-col gap-gutter-sm"></div></section>');
  $('#btn').onclick=()=>st.run?duraklat():baslat();
  $('#dur').onclick=()=>{camKapat();$('#btn').innerHTML=ic('play_arrow')+'<span>BAŞLAT</span>';const L=st.list.filter(x=>x.sv===id);durum('bekle','Okuma durduruldu',L.length+' optik okundu, '+L.filter(x=>x.kon.length).length+' tanesi kontrol bekliyor')};
- $('#dosya').onchange=async e=>{for(const f of e.target.files){try{const im=await createImageBitmap(f),s=Math.min(1,1600/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s);cv.width=w;cv.height=h;cx.drawImage(im,0,0,w,h);const r=oku(w,h);
+ $('#dosya').onchange=async e=>{for(const f of e.target.files){try{const im=await createImageBitmap(f),s=Math.min(1,2400/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s);cv.width=w;cv.height=h;cx.drawImage(im,0,0,w,h);const r=oku(w,h);
    if(!r.ok){ses('hata');durum('hata','Okunamadı',NEDEN[r.neden]||'Fotoğraf okunamadı, daha net ve düz çekin');hataEkle((f.name||'Fotoğraf')+': '+(NEDEN[r.neden]||'okunamadı'))}else kayit(r)}catch(x){durum('hata','Fotoğraf açılamadı','Başka bir fotoğraf deneyin')}}e.target.value=''};
  okSayac();konCiz()}
 // ===== okuma güncellemeleri (öncekileri geçersiz kılar) =====
@@ -533,14 +533,19 @@ function viewOgrenci(cid,no){const c=sinifBul(cid),o=c&&c.ogr.find(z=>z.no===no)
 
 // ===== hazır formlar, cevap anahtarı (optikten/fotoğraftan), LGS tek optik =====
 ROUTES.push([/^\/formlar$/,viewFormlar]);
-function viewFormlar(){const G={};for(const h of Object.values(HAZIR))(G[h.n]=G[h.n]||[]).push(h);
- render(ust('Hazır Optik Formlar','A4 yatay, yazdırırken %100 / gerçek boyut seçin','#/ayarlar')+'<p class="font-body text-body-sm text-on-surface-variant">Her form 3, 4 ve 5 şıklıdır. LGS formunda ad soyad, sınıf, okul, kitapçık türü (A–D) ve 6 ders sütunu vardır. PDF dosyalarını programla birlikte yüklediyseniz bağlantılar çalışır.</p>'+
- Object.entries(G).sort((a,b)=>a[0]-b[0]).map(([n,L])=>'<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">'+(n==='90'?'LGS formu (90 soru, 6 ders)':n+' soruluk formlar')+'</h2><div class="grid grid-cols-'+Math.min(L.length,3)+' gap-gutter-sm">'+L.sort((a,b)=>a.sik-b.sik).map(h=>'<a href="formlar/'+h.pdf+'" target="_blank" rel="noopener" class="'+BTN2+' !px-gutter-sm">'+ic('picture_as_pdf')+'<span>'+h.sik+' şık</span></a>').join('')+'</div></section>').join(''))}
+function viewFormlar(){const M={},T={},L=[];for(const h of Object.values(HAZIR)){if(h.mini)(M[h.n]=M[h.n]||[]).push(h);else if(h.n===90)L.push(h);else(T[h.n]=T[h.n]||[]).push(h)}
+ const dl=(h,t)=>'<a href="formlar/'+h.pdf+'" download="'+h.pdf+'" class="'+BTN2+' !px-gutter-sm">'+ic('download')+'<span>'+t+'</span></a>',blok=(b,A,t)=>'<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">'+b+'</h2><div class="grid grid-cols-'+Math.min(A.length,3)+' gap-gutter-sm">'+A.sort((x,y)=>x.sik-y.sik).map(h=>dl(h,h.sik+' şık')).join('')+'</div></section>';
+ render(ust('Optik Formlar (PDF)','Hepsi indirilebilir. Yazdırırken “Gerçek boyut / %100” seçin','#/ayarlar')+
+ '<a href="formlar/tum-formlar.zip" download="tum-formlar.zip" class="'+BTN+'">'+ic('folder_zip')+'<span>TÜM FORMLARI İNDİR (ZIP)</span></a>'+
+ '<section class="'+KART+' flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md">A4’e 9 adet (mini formlar)</h2><p class="font-body text-body-sm text-on-surface-variant">Küçültülmüş değil, bu boyuta özel tasarlandı. Kesik çizgilerden kesin, her formu tek başına ve ekranı dolduracak kadar yakından okutun. Sayfada bırakıp birden fazla formu aynı karede okutmayın.</p></section>'+
+ Object.keys(M).sort((a,b)=>a-b).map(n=>blok(n+' soruluk mini (A4’e 9 adet)',M[n])).join('')+
+ '<h2 class="font-title text-title-md mt-gutter-sm">Tam boy formlar (A4 yatay, 1 adet)</h2>'+Object.keys(T).sort((a,b)=>a-b).map(n=>blok(n+' soruluk form',T[n])).join('')+
+ L.map(h=>'<section class="'+KART+' flex flex-col gap-gutter-sm"><h2 class="font-title text-title-md">LGS formu (90 soru, 6 ders)</h2><p class="font-body text-body-sm text-on-surface-variant">Ad soyad, sınıf, okul, kitapçık türü (A–D), öğrenci no ve 6 ders sütunu.</p>'+dl(h,'LGS formunu indir')+'</section>').join(''))}
 function anahtarKamera(sv,onOk){const m=document.createElement('div');m.id='modal';m.className='fixed inset-0 z-40 bg-black/70 flex items-end justify-center';
  m.innerHTML='<div class="bg-surface text-on-surface w-full max-w-md rounded-t-lg p-gutter-lg flex flex-col gap-gutter-md"><h2 class="font-title text-title-lg">Anahtar optiğini okutun</h2><video playsinline muted class="w-full aspect-[4/3] object-cover rounded-md bg-black"></video><p id="akD" class="font-body text-body-md">Doğru şıkları işaretlediğiniz optiği kameraya gösterin.</p><button id="akK" class="'+BTN2+'">VAZGEÇ</button></div>';document.body.appendChild(m);
  let run=true,stream=null,son=null,n=0,busy=false;const bit=()=>{run=false;if(stream)stream.getTracks().forEach(t=>t.stop());m.remove()};$('#akK',m).onclick=bit;
  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(async s=>{stream=s;const v=$('video',m);v.srcObject=s;try{await v.play()}catch(e){}
-  const tk=()=>{if(!run)return;if(!busy&&v.videoWidth){busy=true;const w=Math.min(1280,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);let r;try{r=OMR.readForm(cx.getImageData(0,0,w,h),tplSv(sv),{sikSayisi:sv.sik})}catch(e){r={ok:false}}
+  const tk=()=>{if(!run)return;if(!busy&&v.videoWidth){busy=true;const w=Math.min(1920,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);let r;try{r=OMR.readForm(cx.getImageData(0,0,w,h),tplSv(sv),{sikSayisi:sv.sik})}catch(e){r={ok:false}}
    if(r.ok){const k=(r.kitapcik||'')+r.cevaplar.map(c=>c.deger||c.durum).join('');if(k===son)n++;else{son=k;n=1}$('#akD',m).textContent='Okunuyor, kâğıdı sabit tutun…';if(n>=3){bit();ses('ok');onOk(r);return}}else{son=null;n=0}busy=false}setTimeout(tk,120)};tk()
  }).catch(()=>{$('#akD',m).textContent='Kamera açılamadı. Kamera iznini verin ya da “Fotoğraftan oku”yu kullanın.'})}
 function viewAnahtar(id){const sv=svBul(id);if(!sv)return git('#/sinavlar');const t=tplSv(sv),KT=(t.fields.kitapcik&&t.fields.kitapcik.options)||['A'],L='ABCDE'.slice(0,sv.sik);
@@ -570,7 +575,7 @@ function viewAnahtar(id){const sv=svBul(id);if(!sv)return git('#/sinavlar');cons
   $$('[data-kt]').forEach(b=>b.onchange=()=>{topla();if(b.checked)used.add(b.dataset.kt);else{used.delete(b.dataset.kt);if(tab===b.dataset.kt)tab='A'}ciz()});
   $('#hzb').onclick=()=>{const s=($('#hz').value||'').toUpperCase().replace(/[^A-E]/g,'');if(!s){toast('Harfleri yazın');return}topla();const D=dz();for(let i=0;i<sv.n;i++)D[i]=L.includes(s[i])?s[i]:D[i]||'';ciz()};
   $('#akKam').onclick=()=>{topla();anahtarKamera(sv,uygulaOkuma)};
-  $('#akFoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;topla();try{const im=await createImageBitmap(f),s=Math.min(1,1600/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s);cv.width=w;cv.height=h;cx.drawImage(im,0,0,w,h);const r=OMR.readForm(cx.getImageData(0,0,w,h),tplSv(sv),{sikSayisi:sv.sik});
+  $('#akFoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;topla();try{const im=await createImageBitmap(f),s=Math.min(1,2400/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s);cv.width=w;cv.height=h;cx.drawImage(im,0,0,w,h);const r=OMR.readForm(cx.getImageData(0,0,w,h),tplSv(sv),{sikSayisi:sv.sik});
    if(!r.ok){toast('Optik okunamadı: dört köşedeki siyah kareler görünsün, fotoğraf net ve düz olsun');return}uygulaOkuma(r)}catch(x){toast('Fotoğraf açılamadı')}e.target.value=''};
   $('#aKay').onclick=()=>{topla();const m=$('#aMsg'),K={};
    for(const k of KT.filter(k=>used.has(k))){const a=arr[k].slice(0,sv.n).join('');if(a.length!==sv.n||[...a].some(c=>!L.includes(c))){m.textContent=k+' kitapçığında işaretlenmemiş soru var ('+a.replace(/[^A-E]/g,'').length+'/'+sv.n+')';return}K[k]=a}

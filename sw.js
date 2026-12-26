@@ -1,5 +1,5 @@
 // Kendi dosyalar her zaman ağdan taze alınır (önbelleği atlar); internet yoksa önbellekten açılır. Dış kütüphaneler önbellekten.
-const V='derstakip-20261219-1519',ON=['./','index.html','omr.js','template.js','formlar.js','firebase-config.js','app.js','manifest.webmanifest'];
+const V='derstakip-20261224-1521',ON=['./','index.html','omr.js','template.js','formlar.js','firebase-config.js','app.js','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(ON.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const koy=(r,res)=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res};

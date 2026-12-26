@@ -1,7 +1,7 @@
 // Optik okuma motoru — saf JavaScript, bağımlılık yok. Tarayıcıda ve Node'da çalışır.
 // readForm(img, template, opts) : img = {width,height,data(RGBA Uint8)}
 (function (root) {
-  const DEF = { sikSayisi: 5, markMin: 0.30, softMin: 0.14, detMax: 1600, pxmm: 5, minKeskinlik: 0.0 };
+  const DEF = { sikSayisi: 5, markMin: 0.30, softMin: 0.14, detMax: 1800, pxmm: 5, minKeskinlik: 0.0 };
 
   function gray(img) {
     const n = img.width * img.height, g = new Uint8Array(n), d = img.data;
@@ -53,7 +53,7 @@
     }
     const res = [];
     for (const px of out) {
-      const A = px.length; if (A < 40 || A > 9000) continue;
+      const A = px.length; if (A < 20 || A > 30000) continue;
       let sx = 0, sy = 0; const xs = new Float64Array(A), ys = new Float64Array(A);
       for (let i = 0; i < A; i++) { xs[i] = px[i] % w; ys[i] = (px[i] / w) | 0; sx += xs[i]; sy += ys[i]; }
       const cx = sx / A, cy = sy / A; let best = 1e18, bw = 0, bh = 0;
